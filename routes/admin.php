@@ -1,11 +1,17 @@
 
 <?php
+
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\PostController;
 use Illuminate\Support\Facades\Route;
+use RankMath\Post;
 
 
-Route::get('/admin', function () {
+Route::get('/', function () {
     return view('admin.dashboard');
-})->name('admin.dashboard');
+})->name('dashboard');
 
 Route::resource('categories', CategoryController::class);
+
+Route::resource('posts', PostController::class);
+

@@ -12,6 +12,10 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
 
+    {{-- sweetalert2 libreria --}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @fluxAppearance
 </head>
@@ -26,8 +30,8 @@
 
         <flux:navlist variant="outline">
             <flux:navlist.group heading="Platform" class="grid">
-                <flux:navlist.item icon="home" :href="route('admin.dashboard')" :current="request()->routeIs('admin.dashboard')"
-                    wire:navigate>Dashboard</flux:navlist.item>
+                <flux:navlist.item icon="home" :href="route('admin.dashboard')"
+                    :current="request()->routeIs('admin.dashboard')" wire:navigate>Dashboard</flux:navlist.item>
             </flux:navlist.group>
         </flux:navlist>
 
@@ -36,12 +40,17 @@
         <flux:navlist variant="outline">
             <flux:navlist.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit"
                 target="_blank">
-                Repository
+              REPOSITORIO
             </flux:navlist.item>
 
             <flux:navlist.item icon="book-open-text" href="https://laravel.com/docs/starter-kits" target="_blank">
-                Documentation
+            DOCUMENTACION
             </flux:navlist.item>
+
+             <flux:navlist.item icon="book-open-text" href="{{ route('admin.posts.index') }}" :current="request()->routeIs('admin.posts.*')" wire:navigate>
+             POST
+            </flux:navlist.item>
+
         </flux:navlist>
 
         <!-- Desktop User Menu -->
@@ -138,6 +147,17 @@
 
 
     @fluxScripts
+
+    {{-- variable de sweetalert --}}
+    @if (session('swal')){
+        <script>
+            Swal.fire(@json(session('swal')));
+        </script>
+        }
+    @endif
+
+    @stack('js')
+
 </body>
 
 </html>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 
+
 class CategoryController extends Controller
 {
     /**
@@ -24,6 +25,8 @@ class CategoryController extends Controller
     public function create()
     {
         //
+        return view('admin.categories.create');
+
     }
 
     /**
@@ -32,8 +35,23 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         //
-    }
+        $data = $request->validate([
+            'name' => 'required|string|max:255|unique:categories',
+        ]);
+        
+        Category::create($data);
 
+        //variable de sesion
+        session()->flash('swal',[
+            'icon' => 'success',
+            'title' => 'Categoria creada',
+            'text' => 'La categoria se ha creado correctamente',
+        ]);
+
+
+        return redirect()->route('admin.categories.index');
+        
+    }
     /**
      * Display the specified resource.
      */
@@ -48,6 +66,8 @@ class CategoryController extends Controller
     public function edit(Category $category)
     {
         //
+        return view('admin.categories.edit', compact('category'));
+
     }
 
     /**
@@ -56,6 +76,22 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category)
     {
         //
+
+        $data = $request->validate([
+            'name' => 'required|string|max:255|unique:categories,name,' . $category->id,
+        ]);
+
+        $category->update($data);
+
+        session()->flash('swal',[
+            'icon' => 'success',
+            'title' => 'Categoria actualizada',
+            'text' => 'La categoria se ha actualizado correctamente',
+        ]);
+
+        return redirect()->route('admin.categories.edit', $category);
+
+
     }
 
     /**
@@ -64,5 +100,13 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         //
+        $category->delete();
+        session()->flash('swal',[
+            'icon' => 'success',
+            'title' => 'Categoria eliminada',
+            'text' => 'La categoria se ha eliminado correctamente',
+        ]);
+
+        return redirect()->route('admin.categories.index');
     }
 }
