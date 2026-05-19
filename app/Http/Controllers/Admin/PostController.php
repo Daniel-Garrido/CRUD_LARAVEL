@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -14,10 +15,11 @@ class PostController extends Controller
      */
     public function index()
     {
-        //
-       //retornar el post paginados
-        $posts = Post::paginate();
-       return view('admin.posts.index', compact('posts'));
+        
+        //retornar el post paginados de manera descendente
+        $posts = Post::latest()->paginate();
+
+        return view('admin.posts.index', compact('posts'));
     }
 
     /**
@@ -48,14 +50,14 @@ class PostController extends Controller
         $data['user_id'] = auth('web')->id();
 
         $post = Post::create($data);
-        
-        
+
+
         session()->flash('swal', [
             'icon' => 'success',
             'title' => 'Post creado exitosamente',
             'text' => 'El post ha sido creado correctamente.',
-            ]);
-            
+        ]);
+
         return redirect()->route('admin.posts.edit', $post);
     }
 
@@ -65,8 +67,7 @@ class PostController extends Controller
     public function show(Post $post)
     {
         //
-        return view('admin.posts.show', compact('post'));   
-
+        return view('admin.posts.show', compact('post'));
     }
 
     /**
@@ -75,19 +76,55 @@ class PostController extends Controller
     public function edit(Post $post)
     {
         //
-        
-       
 
-        return view('admin.posts.edit', compact('post'));
-        
+        $categories = Category::all();
+
+        return view('admin.posts.edit', compact('post', 'categories'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Post $post)
+
+    //
+     public function update(Request $request, Post $post)
     {
-        //
+        $data = request()->validate([
+            'title'        => 'required|string|max:255',
+            'slug'         => 'required|string|max:255|unique:posts,slug,' . $post->id,
+            'image'        => 'nullable|image|max:2048',
+            'category_id'  => 'required|exists:categories,id',
+            'excerpt'      => 'required_if:is_published,1|string',
+            'content'      => 'required_if:is_published,1|string',
+            'is_published' => 'boolean',
+        ]);
+
+        if ($request->hasFile('image')) {
+
+            // Eliminar la imagen anterior si existe
+            if ($post->image_path) {
+                Storage::delete($post->image_path);
+            }
+
+            // Generar nombre único basado en el slug
+            $extension = $request->image->extension();
+            $nameFile  = $post->slug . '.' . $extension;
+
+            while (Storage::exists('posts/' . $nameFile)) {
+                $nameFile = str_replace('.' . $extension, '-copia.' . $extension, $nameFile);
+            }
+
+            // Guardar con el nombre generado
+            $data['image_path'] = Storage::putFileAs('posts', $request->image, $nameFile);
+        }
+
+
+        $post->update($data);
+
+        session()->flash('swal', [
+            'icon'  => 'success',
+            'title' => 'Post actualizado exitosamente',
+            'text'  => 'El post ha sido actualizado correctamente.',
+        ]);
+
+        return redirect()->route('admin.posts.edit', $post);
     }
 
     /**

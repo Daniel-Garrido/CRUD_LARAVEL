@@ -12,7 +12,7 @@
     </div>
 
 
-    <form class="bg-white px-6 py-8 rounded-lg shadow-lg space-y-4" method="POST"
+    <form class="bg-dark px-6 py-8 rounded-lg shadow-lg space-y-4" method="POST"
         action="{{ route('admin.posts.store') }}">
 
         @csrf
@@ -23,7 +23,7 @@
             
             <flux:select label="categoria" name="category_id">
                 @foreach ($categories as $category)
-                    <flux:select.option value="{{ $category->id }}">
+                    <flux:select.option value="{{ $category->id }}" >
                         {{ $category->name }}
                     </flux:select.option>
                 @endforeach

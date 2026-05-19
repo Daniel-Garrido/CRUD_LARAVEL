@@ -156,6 +156,25 @@
         }
     @endif
 
+    {{-- mensaje de error de validación cuando no se complete un campo en el post --}}
+    @if($errors->any())
+
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            html: `<ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+                </ul>`,
+        });
+
+    </script>
+
+    @endif
+    
+
     @stack('js')
 
 </body>
