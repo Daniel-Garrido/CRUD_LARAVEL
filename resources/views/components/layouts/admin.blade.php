@@ -38,6 +38,7 @@
         <flux:spacer />
 
         <flux:navlist variant="outline">
+            
             <flux:navlist.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit"
                 target="_blank">
               REPOSITORIO
@@ -50,6 +51,20 @@
              <flux:navlist.item icon="book-open-text" href="{{ route('admin.posts.index') }}" :current="request()->routeIs('admin.posts.*')" wire:navigate>
              POST
             </flux:navlist.item>
+
+            <flux:navlist.item icon="key" href="{{ route('admin.permissions.index') }}" :current="request()->routeIs('admin.permissions.*')" wire:navigate>
+             Permisos
+            </flux:navlist.item>
+
+            <flux:navlist.item icon="lock-open" href="{{ route('admin.roles.index') }}" :current="request()->routeIs('admin.roles.*')" wire:navigate>
+             Roles
+            </flux:navlist.item>
+
+            <flux:navlist.item icon="user-group" href="{{ route('admin.users.index') }}" :current="request()->routeIs('admin.users.*')" wire:navigate>
+             Usuarios
+            </flux:navlist.item>
+ 
+
 
         </flux:navlist>
 

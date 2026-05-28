@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Livewire\Actions;
 
 use Illuminate\Support\Facades\Auth;

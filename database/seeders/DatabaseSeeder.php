@@ -20,12 +20,17 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Dani',
             'email' => 'dani@gmail.com',
-            'password' => bcrypt('12345678'),
+            'password' => bcrypt('DanielG09'),
         ]);
 
         Category::factory(10)->create();
         
         Post::factory(100)->create();
+
+            $this->call([
+                PermissionSeeder::class,
+                RoleSeeder::class,
+            ]);
 
     }
 }

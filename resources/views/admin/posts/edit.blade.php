@@ -26,8 +26,7 @@
         <div class="relative mb-2">
 
             {{-- imagen del post --}}
-            <img id="imgPreview" class="w-full aspect-video object-cover object-center" src="{{ $post->image_path ? Storage::url($post->image_path) : 'https://img.freepik.com/vector-premium/vector-icono-imagen-predeterminado-pagina-imagen-faltante-diseno-sitio-web-o-aplicacion-movil-no-hay-foto-disponible_87543-11093.jpg'}}" alt="">
-            
+            <img id="imgPreview" class="w-full aspect-video object-cover object-center" src="{{ $post->image }}" alt="">
             
             {{-- contenedor para cambiar imagen --}}
             <div class="absolute top-8 right-8">

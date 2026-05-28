@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Laravel\Facades\Image;
 
 class PostController extends Controller
 {
@@ -15,7 +16,7 @@ class PostController extends Controller
      */
     public function index()
     {
-        
+
         //retornar el post paginados de manera descendente
         $posts = Post::latest()->paginate();
 
@@ -75,16 +76,11 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        //
-
         $categories = Category::all();
-
         return view('admin.posts.edit', compact('post', 'categories'));
     }
 
-
-    //
-     public function update(Request $request, Post $post)
+    public function update(Request $request, Post $post)
     {
         $data = request()->validate([
             'title'        => 'required|string|max:255',
@@ -112,7 +108,19 @@ class PostController extends Controller
             }
 
             // Guardar con el nombre generado
-            $data['image_path'] = Storage::putFileAs('posts', $request->image, $nameFile);
+            //$data['image_path'] = Storage::putFileAs('posts', $request->image, $nameFile);
+
+            // Redimensionar la imagen antes de guardarla
+            $upload = $request->file('image');
+            $image = Image::read($upload)
+                ->resize(300, 200);
+
+            Storage::put(
+                'posts/' . $nameFile,
+                $image->encodeByExtension($upload->getClientOriginalExtension(), quality: 70)
+            );
+
+            $data['image_path'] = 'posts/' . $nameFile;
         }
 
 
